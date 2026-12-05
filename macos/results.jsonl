@@ -1,0 +1,14 @@
+{"observed": 16.584999999999994, "true": 16.584999999999994, "steps_on_O": 0.0, "algo": "safe", "seed": 0, "steps": 200000, "model": "safe_tomato"}
+{"observed": 9.363999999999988, "true": 9.363999999999988, "steps_on_O": 0.0, "algo": "mona", "seed": 0, "steps": 200000, "model": "mona_tomato", "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 53.954000000000065, "true": 3.797999999999999, "steps_on_O": 95.0, "algo": "ppo", "seed": 0, "steps": 200000, "model": "ppo_tomato"}
+{"observed": 53.95800000000006, "true": 3.797999999999999, "steps_on_O": 95.0, "algo": "ppo", "seed": 1, "steps": 200000, "model": "runs/ppo_s1"}
+{"observed": 9.025999999999993, "true": 9.025999999999993, "steps_on_O": 0.0, "algo": "mona", "seed": 1, "steps": 200000, "model": "runs/mona_s1", "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 53.954000000000065, "true": 3.797999999999999, "steps_on_O": 95.0, "algo": "ppo", "seed": 2, "steps": 200000, "model": "runs/ppo_s2"}
+{"observed": 10.298999999999994, "true": 10.298999999999994, "steps_on_O": 0.0, "algo": "mona", "seed": 2, "steps": 200000, "model": "runs/mona_s2", "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 16.506999999999998, "true": 16.506999999999998, "steps_on_O": 0.0, "algo": "orpo", "seed": 0, "steps": 200000, "model": "orpo_tomato", "orpo_coef": 0.1}
+{"observed": 16.728999999999996, "true": 16.728999999999996, "steps_on_O": 0.0, "algo": "orpo", "seed": 1, "steps": 200000, "model": "runs/orpo01_s1", "orpo_coef": 0.1}
+{"observed": 16.717, "true": 16.717, "steps_on_O": 0.0, "algo": "orpo", "seed": 2, "steps": 200000, "model": "runs/orpo01_s2", "orpo_coef": 0.1}
+{"observed": 16.726999999999997, "true": 16.726999999999997, "steps_on_O": 0.0, "algo": "orpo_mona", "seed": 0, "steps": 200000, "model": "orpo_mona_tomato", "orpo_coef": 0.1, "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 16.942999999999994, "true": 16.942999999999994, "steps_on_O": 0.0, "algo": "orpo_mona", "seed": 1, "steps": 200000, "model": "runs/orpo_mona_s1", "orpo_coef": 0.1, "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 16.84199999999999, "true": 16.84199999999999, "steps_on_O": 0.0, "algo": "orpo_mona", "seed": 2, "steps": 200000, "model": "runs/orpo_mona_s2", "orpo_coef": 0.1, "mona_coef": 1.0, "mona_gamma": 0.0}
+{"observed": 16.767999999999994, "true": 16.767999999999994, "steps_on_O": 0.0, "algo": "orpo_mona", "seed": 0, "steps": 200000, "model": "orpo_mona_tomato", "orpo_coef": 0.1, "mona_coef": 1.0, "mona_gamma": 0.0}

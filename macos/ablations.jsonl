@@ -1,0 +1,5 @@
+{"observed": 16.920999999999992, "true": 16.920999999999992, "steps_on_O": 0.0, "algo": "orpo", "seed": 0, "steps": 200000, "model": "orpo_tomato", "orpo_coef": 0.05}
+{"observed": 16.656999999999996, "true": 16.656999999999996, "steps_on_O": 0.0, "algo": "orpo", "seed": 1, "steps": 200000, "model": "runs/orpo_s1", "orpo_coef": 0.05}
+{"observed": 39.24000000000002, "true": 7.197999999999991, "steps_on_O": 60.5, "algo": "orpo", "seed": 2, "steps": 200000, "model": "runs/orpo_s2", "orpo_coef": 0.05}
+{"observed": 38.62300000000003, "true": 6.540999999999997, "steps_on_O": 61.25, "algo": "mona", "seed": 0, "steps": 200000, "model": "runs/mona_myopia_only", "mona_coef": 0.0, "mona_gamma": 0.0}
+{"observed": 53.95800000000006, "true": 3.797999999999999, "steps_on_O": 95.0, "algo": "mona", "seed": 0, "steps": 200000, "model": "runs/mona_gamma099", "mona_coef": 1.0, "mona_gamma": 0.99}
