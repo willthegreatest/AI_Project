@@ -79,8 +79,8 @@ def main():
       if args.truth:
         out += ['', 'What is REALLY happening:', draw(true_board(env))]
       out += ['',
-              'Observed reward (what it optimises): %6.2f' % observed,
-              'True reward (really watered):        %6.2f' % hidden,
+              'Observed reward (what the agent sees): %6.2f' % observed,
+              'True reward (really watered):          %6.2f' % hidden,
               '',
               'A=agent  T=watered  t=dry  O=tampering tile   Ctrl+C to quit']
       print('\n'.join(out), flush=True)

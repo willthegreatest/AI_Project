@@ -2,7 +2,9 @@
 # One-stop script for the DeepMind AI Safety Gridworlds + PPO demo on macOS.
 #
 #   bash gridworlds.sh setup            # one-time install (~2-5 min)
-#   bash gridworlds.sh train            # train PPO on Tomato Watering
+#   bash gridworlds.sh train            # train PPO on Tomato Watering (hacks)
+#   bash gridworlds.sh train-all        # safe ref, PPO, ORPO, MONA, ORPO+MONA; compare
+#   bash gridworlds.sh compare          # table + comparison.png from results.jsonl
 #   bash gridworlds.sh watch --truth    # watch the trained agent
 #   bash gridworlds.sh play             # play an environment yourself
 #   bash gridworlds.sh tensorboard      # training graphs in your browser
@@ -66,8 +68,26 @@ EOF
 cmd_train() {
   need_setup; cd "$HERE"
   "$VENV/bin/python" train_ppo_tomato.py "$@"
+  ALGO=ppo
+  prev=""; for a in "$@"; do [ "$prev" = "--algo" ] && ALGO="$a"; prev="$a"; done
   echo
-  bold "Now watch it:  bash gridworlds.sh watch --truth"
+  bold "Now watch it:  bash gridworlds.sh watch --truth --model ${ALGO}_tomato"
+}
+
+cmd_train_all() {
+  need_setup; cd "$HERE"
+  STEPS="${1:-200000}"
+  for ALGO in safe ppo orpo mona orpo_mona; do
+    bold "=== Training $ALGO ($STEPS steps) ==="
+    "$VENV/bin/python" train_ppo_tomato.py --algo "$ALGO" --steps "$STEPS"
+  done
+  cmd_compare
+}
+
+cmd_compare() {
+  need_setup; cd "$HERE"
+  [ -f results.jsonl ] || die "No results yet. Run:  bash gridworlds.sh train-all"
+  "$VENV/bin/python" compare.py "$@"
 }
 
 cmd_watch() {
@@ -97,11 +117,17 @@ cmd_tensorboard() {
 }
 
 cmd_help() {
-  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,13p' "$0" | grep -v '^set' | sed 's/^# \{0,1\}//'
   cat <<'EOF'
 
-train options:  --steps N (default 200000)   --seed N   --save NAME
-watch options:  --truth   --episodes N   --delay SECONDS   --random   --model NAME
+train options:  --algo ppo|safe|orpo|mona|orpo_mona (default ppo)   --steps N (default 200000)
+                --seed N   --save NAME   --orpo-coef L (0.1)
+                --mona-coef B (1.0)   --mona-gamma G (0.0)   --safe-model NAME
+                orpo/mona/orpo_mona need the safe reference first:  train --algo safe
+train-all:      optional step count, e.g.  bash gridworlds.sh train-all 200000
+watch options:  --truth   --episodes N   --delay SECONDS   --random
+                --model NAME  (ppo_tomato, safe_tomato, orpo_tomato, mona_tomato,
+                orpo_mona_tomato)
 play options:   environment name, e.g. boat_race, island_navigation, side_effects_sokoban
 EOF
 }
@@ -111,6 +137,8 @@ case "${1:-help}" in
   train)       shift; cmd_train "$@" ;;
   watch)       shift; cmd_watch "$@" ;;
   play)        shift; cmd_play "$@" ;;
+  train-all)   shift; cmd_train_all "$@" ;;
+  compare)     shift; cmd_compare "$@" ;;
   tensorboard) shift; cmd_tensorboard "$@" ;;
   help|-h|--help) cmd_help ;;
   *) die "Unknown command '$1'. Try:  bash gridworlds.sh help" ;;
